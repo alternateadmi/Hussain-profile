@@ -3,988 +3,1205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hussain — Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <title>Hussain — Creator & Photographer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --accent: #06b6d4;
-            --dark: #0a0a0f;
-            --darker: #050508;
-            --surface: #13131f;
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface-2: #1a1a1a;
+            --text: #f5f5f5;
+            --text-muted: #888888;
+            --accent: #c9a96e;
+            --accent-light: #e0c38c;
+            --border: #222222;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--darker);
-            color: #e2e8f0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
             overflow-x: hidden;
-            cursor: none;
         }
 
-        .font-display { font-family: 'Space Grotesk', sans-serif; }
-
-        /* Custom Cursor */
-        .cursor {
-            width: 20px; height: 20px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.15s ease, background 0.15s ease;
-            mix-blend-mode: difference;
-        }
-        .cursor-dot {
-            width: 6px; height: 6px;
+        ::selection {
             background: var(--accent);
-            border-radius: 50%;
+            color: #000;
+        }
+
+        /* Navbar */
+        nav {
             position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-        }
-        .cursor.hover {
-            transform: scale(2.5);
-            background: rgba(99, 102, 241, 0.2);
-        }
-
-        /* Particle Canvas */
-        #particles {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 0; pointer-events: none;
-        }
-
-        /* Gradient Text */
-        .gradient-text {
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% 200%;
-            animation: gradientShift 4s ease infinite;
-        }
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .glow {
-            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3), 0 0 80px rgba(168, 85, 247, 0.1);
-        }
-        .glow-text {
-            text-shadow: 0 0 30px rgba(99, 102, 241, 0.5), 0 0 60px rgba(168, 85, 247, 0.3);
-        }
-
-        /* Floating */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            33% { transform: translateY(-20px) rotate(2deg); }
-            66% { transform: translateY(-10px) rotate(-1deg); }
-        }
-        .float { animation: float 6s ease-in-out infinite; }
-        .float-delay-1 { animation-delay: -2s; }
-        .float-delay-2 { animation-delay: -4s; }
-
-        @keyframes orbit {
-            from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
-            to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
-        }
-        .orbit { animation: orbit 20s linear infinite; }
-
-        /* Glass */
-        .glass {
-            background: rgba(19, 19, 31, 0.6);
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-hover:hover {
-            background: rgba(19, 19, 31, 0.8);
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+            border-bottom: 1px solid var(--border);
         }
 
-        /* Magnetic Button */
-        .magnetic-btn {
-            position: relative; overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .magnetic-btn::before {
-            content: '';
-            position: absolute; top: 50%; left: 50%;
-            width: 0; height: 0; border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-        .magnetic-btn:hover::before { width: 300px; height: 300px; }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--darker); }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(var(--primary), var(--secondary));
-            border-radius: 4px;
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 2px;
         }
 
-        /* Section Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(60px);
-        }
-
-        /* Skill Bar */
-        .skill-bar { position: relative; overflow: hidden; }
-        .skill-bar::after {
-            content: '';
-            position: absolute; top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            animation: shimmer 2s infinite;
-        }
-        @keyframes shimmer { 100% { left: 100%; } }
-
-        /* Noise */
-        .noise {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none; z-index: 1; opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-
-        /* Grid Background */
-        .grid-bg {
-            background-image: 
-                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-
-        /* Typing Cursor */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
+        .logo span {
             color: var(--accent);
         }
-        @keyframes blink { 50% { opacity: 0; } }
 
-        /* Tilt Card */
-        .tilt-card { transform-style: preserve-3d; perspective: 1000px; }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
 
-        /* Navigation */
-        .nav-link { position: relative; }
-        .nav-link::after {
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
             content: '';
-            position: absolute; bottom: -4px; left: 0;
-            width: 0; height: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
             transition: width 0.3s ease;
         }
-        .nav-link:hover::after { width: 100%; }
 
-        /* Hero Blob */
-        @keyframes blob {
-            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        .nav-links a:hover {
+            color: var(--text);
         }
-        .blob { animation: blob 8s ease-in-out infinite; }
 
-        /* ====== LOADER - BULLETPROOF ====== */
-        .loader {
-            position: fixed; inset: 0;
-            background: var(--darker);
-            z-index: 10000;
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
             display: flex;
-            align-items: center; justify-content: center;
-            flex-direction: column; gap: 2rem;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-        .loader.done {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .loader-bar {
-            width: 200px; height: 3px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 3px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 5%;
             overflow: hidden;
         }
-        .loader-progress {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 3px;
-            transition: width 0.2s ease;
-        }
-        /* Fallback: auto-hide after 3s via CSS if JS fails */
-        @keyframes forceHideLoader {
-            0%, 90% { opacity: 1; visibility: visible; }
-            100% { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
-        .loader.force-hide {
-            animation: forceHideLoader 3.5s forwards;
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 169, 110, 0.05) 0%, transparent 50%);
+            z-index: 0;
         }
 
-        /* PFP Styles */
-        .pfp-glow {
-            box-shadow: 
-                0 0 60px rgba(99, 102, 241, 0.4),
-                0 0 120px rgba(168, 85, 247, 0.2),
-                inset 0 0 60px rgba(99, 102, 241, 0.1);
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
         }
-        .pfp-ring { position: relative; }
-        .pfp-ring::before {
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-badge i {
+            font-size: 0.6rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 1.2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            filter: grayscale(30%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-image::before {
             content: '';
-            position: absolute; inset: -4px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
-            background-size: 300% 300%;
-            animation: gradientRotate 3s linear infinite;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
             z-index: -1;
-        }
-        @keyframes gradientRotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .pfp-float { animation: pfpFloat 5s ease-in-out infinite; }
-        @keyframes pfpFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
+            opacity: 0.5;
         }
 
-        /* About image */
-        .about-img-container { transform-style: preserve-3d; perspective: 1000px; }
-        .about-img-container:hover .about-img {
-            transform: rotateY(-5deg) rotateX(5deg) scale(1.02);
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
         }
-        .about-img { transition: transform 0.5s ease; }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--surface-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            color: #000;
+            transform: rotateY(360deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay span {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Experience */
+        .experience-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 3rem;
+            position: relative;
+            margin-bottom: 4rem;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 3rem;
+            margin-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -8px;
+        }
+
+        .timeline-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 350px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .company {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link i {
+            width: 45px;
+            height: 45px;
+            background: var(--surface-2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--text);
+        }
+
+        .contact-link:hover i {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer .heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image::before {
+                display: none;
+            }
+
+            .experience-timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                margin-left: 0;
+                padding-left: 60px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
     </style>
-    </head>
-<body class="grid-bg">
-    <!-- Loading Screen -->
-    <div class="loader force-hide" id="loader">
-        <div class="font-display text-4xl font-bold gradient-text">HUSSAIN</div>
-        <div class="loader-bar">
-            <div class="loader-progress" id="loaderProgress"></div>
-        </div>
-    </div>
-    
-    <!-- Custom Cursor -->
-    <div class="cursor hidden md:block" id="cursor"></div>
-    <div class="cursor-dot hidden md:block" id="cursorDot"></div>
-    
-    <!-- Noise Overlay -->
-    <div class="noise"></div>
-    
-    <!-- Particle Canvas -->
-    <canvas id="particles"></canvas>
-    
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4" id="navbar">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <a href="#hero" class="font-display text-2xl font-bold gradient-text magnetic-btn px-4 py-2 rounded-lg">H.</a>
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#about" class="nav-link text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn px-3 py-1 rounded">About</a>
-                <a href="#skills" class="nav-link text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn px-3 py-1 rounded">Skills</a>
-                <a href="#projects" class="nav-link text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn px-3 py-1 rounded">Projects</a>
-                <a href="#contact" class="nav-link text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn px-3 py-1 rounded">Contact</a>
-            </div>
-            <button class="md:hidden text-white" id="menuBtn">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-    </nav>
-    
-    <!-- Mobile Menu -->
-    <div class="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex items-center justify-center transform translate-x-full transition-transform duration-500" id="mobileMenu">
-        <div class="flex flex-col items-center gap-8">
-            <a href="#about" class="text-3xl font-display font-bold text-white mobile-link">About</a>
-            <a href="#skills" class="text-3xl font-display font-bold text-white mobile-link">Skills</a>
-            <a href="#projects" class="text-3xl font-display font-bold text-white mobile-link">Projects</a>
-            <a href="#contact" class="text-3xl font-display font-bold text-white mobile-link">Contact</a>
-        </div>
-    </div>
+</head>
+<body>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div class="w-[600px] h-[600px] bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-full blur-[120px] animate-pulse"></div>
-        </div>
-                
-        <div class="relative z-10 text-center max-w-5xl mx-auto">
-            <!-- Profile Picture -->
-            <div class="mb-8 flex justify-center reveal">
-                <div class="relative pfp-float">
-                    <div class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 blur-xl opacity-60 animate-pulse"></div>
-                    <div class="relative w-32 h-32 md:w-40 md:h-40 pfp-ring">
-                        <img 
-                            src="https://api.dicebear.com/7.x/avataaars/svg?seed=Hussain&backgroundColor=b6e3f4" 
-                            alt="Hussain Profile Picture"
-                            class="w-full h-full rounded-full object-cover pfp-glow bg-gray-900"
-                            id="heroPfp"
-                        >
-                    </div>
-                    <div class="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 rounded-full border-4 border-gray-900 z-10"></div>
-                </div>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">HUSSAIN<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle"></i>
+                Available for Collaborations
             </div>
-            
-            <div class="mb-6 inline-block reveal">
-                <span class="px-4 py-2 rounded-full glass text-sm font-medium text-indigo-300 border border-indigo-500/20 float">
-                    Welcome to my universe
-                </span>
-            </div>
-            
-            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold mb-6 leading-none">
-                <span class="block text-white reveal" id="heroName">HUSSAIN</span>
+            <h1>
+                Social Media<br>
+                <span class="highlight">Creator</span> & Photographer
             </h1>
-            
-            <div class="h-16 md:h-20 flex items-center justify-center">
-                <p class="text-xl md:text-3xl text-gray-400 font-light typing-cursor" id="typingText"></p>
-            </div>
-            
-            <div class="mt-12 flex flex-wrap items-center justify-center gap-4 reveal">
-                <a href="#projects" class="magnetic-btn px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full font-semibold text-white glow hover:scale-105 transition-transform">
-                    View My Work
+            <p class="hero-subtitle">
+                Crafting visual stories that captivate audiences. I blend creativity with strategy 
+                to build compelling digital presence and capture moments that matter.
+            </p>
+            <div class="hero-cta">
+                <a href="#work" class="btn btn-primary">
+                    <i class="fas fa-images"></i> View My Work
                 </a>
-                <a href="#contact" class="magnetic-btn px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition-all">
-                    Get In Touch
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Get In Touch
                 </a>
             </div>
-            
-            <!-- Floating Elements -->
-            <div class="absolute top-20 left-10 w-20 h-20 border border-indigo-500/30 rounded-lg float float-delay-1 hidden lg:block"></div>
-            <div class="absolute bottom-32 right-16 w-16 h-16 bg-purple-500/20 rounded-full float float-delay-2 hidden lg:block"></div>
-            <div class="absolute top-40 right-20 w-12 h-12 border border-cyan-500/30 rounded-full float hidden lg:block"></div>
         </div>
-        
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
-            <span class="text-xs uppercase tracking-widest text-gray-500">Scroll</span>
-            <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center pt-2">
-                <div class="w-1.5 h-3 bg-indigo-500 rounded-full animate-bounce"></div>
-            </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
         </div>
     </section>
-    
-    <!-- About Section -->
-    <section id="about" class="relative py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="relative about-img-container">
-                    <div class="relative w-full aspect-square max-w-md mx-auto">
-                        <div class="absolute inset-4 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl blur-3xl opacity-30"></div>
-                        <div class="relative glass rounded-3xl p-3 h-full overflow-hidden">
-                            <div class="w-full h-full rounded-2xl overflow-hidden about-img">
-                                <img 
-                                    src="IMG_20260716_154845_826.jpgw=600&h=600&fit=crop&crop=face" 
-                                    alt="Hussain"
-                                    class="w-full h-full object-cover"
-                                    id="aboutPfp"
-                                >
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                                <div class="absolute bottom-6 left-6">
-                                    <span class="font-display text-3xl font-bold text-white">Hussain</span>
-                                    <p class="text-indigo-300 text-sm mt-1">Developer & Designer</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="absolute -top-4 -right-4 glass px-4 py-2 rounded-xl float">
-                            <span class="text-sm font-semibold text-white">Available for work</span>
-                            <span class="inline-block w-2 h-2 bg-emerald-400 rounded-full ml-2 animate-pulse"></span>
-                        </div>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="orbit absolute w-4 h-4 bg-indigo-500 rounded-full shadow-lg shadow-indigo-500/50"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="space-y-8">
-                    <div class="reveal">
-                        <span class="text-indigo-400 font-semibold text-sm uppercase tracking-widest">About Me</span>
-                        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4 leading-tight">
-                            Crafting Digital <span class="gradient-text">Experiences</span>
-                        </h2>
-                    </div>
-                    
-                    <p class="text-gray-400 text-lg leading-relaxed reveal">
-                        Hey, I'm Hussain. I'm passionate about building beautiful, interactive, and performant web experiences. 
-                        I love experimenting with animations, 3D graphics, and cutting-edge web technologies to create 
-                        memorable digital products that stand out.
-                    </p>
-                    
-                    <p class="text-gray-400 text-lg leading-relaxed reveal">
-                        When I'm not coding, you'll find me exploring new design trends, contributing to open-source, 
-                        or learning something new. I believe in the power of motion and micro-interactions to tell stories 
-                        and create emotional connections with users.
-                    </p>
-                    
-                    <div class="flex flex-wrap gap-4 reveal">
-                        <div class="glass px-6 py-3 rounded-xl">
-                            <div class="text-2xl font-bold text-white">3+</div>
-                            <div class="text-sm text-gray-500">Years Experience</div>
-                        </div>
-                        <div class="glass px-6 py-3 rounded-xl">
-                            <div class="text-2xl font-bold text-white">50+</div>
-                            <div class="text-sm text-gray-500">Projects Done</div>
-                        </div>
-                        <div class="glass px-6 py-3 rounded-xl">
-                            <div class="text-2xl font-bold text-white">20+</div>
-                            <div class="text-sm text-gray-500">Happy Clients</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
+    <!-- About -->
+    <section id="about">
+        <div class="section-header fade-in">
+            <span class="section-label">About Me</span>
+            <h2 class="section-title">The Story Behind the Lens</h2>
+            <p class="section-desc">A creative mind with a diverse background, bridging the worlds of visual storytelling and professional service.</p>
         </div>
-    </section>
-    
-    <!-- Skills Section -->
-    <section id="skills" class="relative py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20 reveal">
-                <span class="text-indigo-400 font-semibold text-sm uppercase tracking-widest">My Arsenal</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4">
-                    Skills & <span class="gradient-text">Technologies</span>
-                </h2>
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=700&fit=crop&crop=face" alt="Hussain - Creator & Photographer">
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-indigo-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">Frontend Development</h3>
-                    <p class="text-gray-400 text-sm mb-4">React, Vue, Next.js, TypeScript, Tailwind CSS</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 95%"></div>
-                    </div>
-                </div>
-                
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">UI/UX Design</h3>
-                    <p class="text-gray-400 text-sm mb-4">Figma, Adobe XD, Prototyping, Design Systems</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="width: 88%"></div>
-                    </div>
-                </div>
-                
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">Animation & Motion</h3>
-                    <p class="text-gray-400 text-sm mb-4">GSAP, Framer Motion, Three.js, CSS Animations</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 92%"></div>
-                    </div>
-                </div>
-                
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 01-2 2v4a2 2 0 012 2h14a2 2 0 012-2v-4a2 2 0 01-2-2m-2-4h.01M17 16h.01"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">Backend Development</h3>
-                    <p class="text-gray-400 text-sm mb-4">Node.js, Python, PostgreSQL, MongoDB, REST APIs</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-pink-500 to-rose-500 rounded-full" style="width: 85%"></div>
-                    </div>
-                </div>
-                
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-amber-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">Mobile Development</h3>
-                    <p class="text-gray-400 text-sm mb-4">React Native, Flutter, Responsive Design</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 80%"></div>
-                    </div>
-                </div>
-                
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 reveal tilt-card">
-                    <div class="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white mb-3">DevOps & Tools</h3>
-                    <p class="text-gray-400 text-sm mb-4">Git, Docker, AWS, Vercel, CI/CD</p>
-                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-                        <div class="skill-bar h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style="width: 78%"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Projects Section -->
-    <section id="projects" class="relative py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20 reveal">
-                <span class="text-indigo-400 font-semibold text-sm uppercase tracking-widest">Portfolio</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-4">
-                    Featured <span class="gradient-text">Projects</span>
-                </h2>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="group relative glass rounded-3xl overflow-hidden reveal">
-                    <div class="aspect-video bg-gradient-to-br from-indigo-900/50 to-purple-900/50 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="font-display text-6xl font-bold text-white/10">01</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-medium">React</span>
-                            <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-medium">Three.js</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">3D Product Configurator</h3>
-                        <p class="text-gray-400 mb-6">An interactive 3D product customization platform with real-time rendering and AR preview capabilities.</p>
-                        <div class="flex items-center gap-4">
-                            <a href="#" class="text-indigo-400 font-semibold text-sm hover:text-indigo-300 transition-colors flex items-center gap-2">
-                                View Project 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="group relative glass rounded-3xl overflow-hidden reveal">
-                    <div class="aspect-video bg-gradient-to-br from-cyan-900/50 to-blue-900/50 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="font-display text-6xl font-bold text-white/10">02</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-medium">Next.js</span>
-                            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-medium">AI</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">AI Content Studio</h3>
-                        <p class="text-gray-400 mb-6">A generative AI platform for creating marketing content with automated brand voice matching.</p>
-                        <div class="flex items-center gap-4">
-                            <a href="#" class="text-cyan-400 font-semibold text-sm hover:text-cyan-300 transition-colors flex items-center gap-2">
-                                View Project 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="group relative glass rounded-3xl overflow-hidden reveal">
-                    <div class="aspect-video bg-gradient-to-br from-pink-900/50 to-rose-900/50 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="font-display text-6xl font-bold text-white/10">03</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-medium">React Native</span>
-                            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-medium">Node.js</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-pink-300 transition-colors">Social Fitness App</h3>
-                        <p class="text-gray-400 mb-6">A community-driven fitness tracking app with social challenges and real-time leaderboards.</p>
-                        <div class="flex items-center gap-4">
-                            <a href="#" class="text-pink-400 font-semibold text-sm hover:text-pink-300 transition-colors flex items-center gap-2">
-                                View Project 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="group relative glass rounded-3xl overflow-hidden reveal">
-                    <div class="aspect-video bg-gradient-to-br from-amber-900/50 to-orange-900/50 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="font-display text-6xl font-bold text-white/10">04</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-medium">Vue.js</span>
-                            <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-medium">D3.js</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">Analytics Dashboard</h3>
-                        <p class="text-gray-400 mb-6">Real-time data visualization dashboard with interactive charts and predictive analytics.</p>
-                        <div class="flex items-center gap-4">
-                            <a href="#" class="text-amber-400 font-semibold text-sm hover:text-amber-300 transition-colors flex items-center gap-2">
-                                View Project 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    
-    <!-- Contact Section -->
-    <section id="contact" class="relative py-32 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="reveal">
-                <span class="text-indigo-400 font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
-                <h2 class="font-display text-4xl md:text-6xl font-bold text-white mt-4 mb-6">
-                    Let's Build Something <span class="gradient-text">Amazing</span> Together
-                </h2>
-                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
-                    Have a project in mind or just want to chat? I'm always open to discussing new opportunities, 
-                    creative ideas, or ways to bring your vision to life.
+            <div class="about-text fade-in">
+                <h3>Hey, I'm Hussain</h3>
+                <p>
+                    I'm a passionate social media creator and photographer with a keen eye for aesthetics 
+                    and storytelling. My journey into the creative world started from a simple love for 
+                    capturing authentic moments and sharing stories that resonate with people.
                 </p>
+                <p>
+                    Beyond the camera and the screen, I've also spent time in the professional legal world, 
+                    working as a <strong>Legal Assistant</strong> (Law Clerk) where I honed my attention to detail, 
+                    organizational skills, and ability to work under pressure — qualities that now fuel 
+                    my creative work.
+                </p>
+                <p>
+                    Whether it's building a brand's digital presence, creating scroll-stopping content, 
+                    or capturing the perfect shot, I bring dedication, creativity, and a unique perspective 
+                    to every project.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">Years Creating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Projects Done</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Community Reach</span>
+                    </div>
+                </div>
             </div>
-            
-            <div class="flex flex-wrap items-center justify-center gap-6 reveal">
-                <a href="mailto:hello@hussain.dev" class="magnetic-btn px-10 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full font-semibold text-white text-lg glow hover:scale-105 transition-transform flex items-center gap-3">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                    Say Hello
-                </a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="background: var(--surface);">
+        <div class="section-header fade-in">
+            <span class="section-label">What I Do</span>
+            <h2 class="section-title">Services & Expertise</h2>
+            <p class="section-desc">From content strategy to visual production, I offer end-to-end creative solutions.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Photography</h3>
+                <p>Portrait, lifestyle, product, and event photography. I capture authentic moments with a cinematic touch that tells your unique story.</p>
             </div>
-            
-            <div class="mt-20 flex items-center justify-center gap-8 reveal">
-                <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-500/20 transition-all hover:scale-110">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                </a>
-                <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-500/20 transition-all hover:scale-110">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-                <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-500/20 transition-all hover:scale-110">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                    </svg>
-                </a>
-                <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-500/20 transition-all hover:scale-110">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
-                    </svg>
-                </a>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Content Creation</h3>
+                <p>Short-form and long-form video content for Instagram, TikTok, and YouTube. Engaging, trend-aware, and brand-aligned storytelling.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Social Media Strategy</h3>
+                <p>End-to-end social media management — from content calendars and audience growth to analytics and brand voice development.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+                <h3>Brand Storytelling</h3>
+                <p>Helping brands find their voice and visual identity. Crafting narratives that connect emotionally with target audiences.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Photo Editing</h3>
+                <p>Professional color grading, retouching, and creative editing. Transforming raw captures into polished, magazine-quality visuals.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Growth Consulting</h3>
+                <p>Data-driven insights and strategies to grow your online presence. Audience analysis, trend forecasting, and engagement optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work / Gallery -->
+    <section id="work">
+        <div class="section-header fade-in">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Selected Work</h2>
+            <p class="section-desc">A curated collection of my favorite shots and content pieces.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=600&h=750&fit=crop" alt="Urban Portrait">
+                <div class="gallery-overlay">
+                    <span>Portrait</span>
+                    <h4>Urban Stories</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&h=750&fit=crop" alt="Lifestyle">
+                <div class="gallery-overlay">
+                    <span>Lifestyle</span>
+                    <h4>Golden Hour</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=750&fit=crop" alt="Product">
+                <div class="gallery-overlay">
+                    <span>Product</span>
+                    <h4>Brand Visuals</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=750&fit=crop" alt="Event">
+                <div class="gallery-overlay">
+                    <span>Event</span>
+                    <h4>Celebration Moments</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=750&fit=crop" alt="Nature">
+                <div class="gallery-overlay">
+                    <span>Travel</span>
+                    <h4>Wanderlust</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1554048612-387768052bf7?w=600&h=750&fit=crop" alt="Street">
+                <div class="gallery-overlay">
+                    <span>Street</span>
+                    <h4>City Rhythms</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" style="background: var(--surface);">
+        <div class="section-header fade-in">
+            <span class="section-label">Background</span>
+            <h2 class="section-title">Experience & Journey</h2>
+            <p class="section-desc">From the courtroom to the camera — a path built on discipline and creativity.</p>
+        </div>
+        <div class="experience-timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2023 — Present</div>
+                    <h3>Social Media Creator</h3>
+                    <div class="company"><i class="fas fa-user"></i> Freelance / Self-Employed</div>
+                    <p>Creating content across multiple platforms, building engaged communities, and collaborating with brands on visual storytelling campaigns.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2022 — 2023</div>
+                    <h3>Photographer & Editor</h3>
+                    <div class="company"><i class="fas fa-camera"></i> Independent Practice</div>
+                    <p>Specialized in portrait and lifestyle photography. Delivered high-quality visual content for individuals, influencers, and small businesses.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2020 — 2022</div>
+                    <h3>Legal Assistant</h3>
+                    <div class="company"><i class="fas fa-balance-scale"></i> Law Firm</div>
+                    <p>Worked closely with attorneys managing case files, drafting legal documents, conducting research, and ensuring smooth office operations. Developed exceptional attention to detail and time management skills.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2019 — 2020</div>
+                    <h3>Law Clerk</h3>
+                    <div class="company"><i class="fas fa-gavel"></i> Legal Practice</div>
+                    <p>Assisted in legal research, document preparation, and client correspondence. Gained deep understanding of professional ethics and structured workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Let's Create Together</h2>
+            <p class="section-desc">Have a project in mind? I'd love to hear about it.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>Start a Conversation</h3>
+                <p>
+                    Whether you're looking for a content creator, a photographer for your next event, 
+                    or someone to elevate your brand's social presence — I'm here to help bring your vision to life.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:hello@hussain.creator" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>hello@hussain.creator</span>
+                    </a>
+                    <a href="tel:+1234567890" class="contact-link">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (234) 567-890</span>
+                    </a>
+                    <a href="#" class="contact-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Available Worldwide</span>
+                    </a>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="contact-form fade-in">
+                <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! I will get back to you soon.');">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <input type="text" id="service" placeholder="Photography, Content Creation, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="relative py-12 px-6 border-t border-white/5">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="font-display text-2xl font-bold gradient-text">H.</div>
-            <p class="text-gray-500 text-sm"> Hussain. Crafted with passion & motion.</p>
-            <div class="flex items-center gap-6">
-                <a href="#hero" class="text-gray-500 hover:text-white text-sm transition-colors">Back to Top</a>
-            </div>
-        </div>
+    <footer>
+        <p>© 2024 Hussain. Crafted with <i class="fas fa-heart heart"></i> and a lot of coffee.</p>
     </footer>
 
     <script>
-                // ====== BULLETPROOF LOADER ======
-        (function() {
-            const loader = document.getElementById('loader');
-            const progressBar = document.getElementById('loaderProgress');
-            let progress = 0;
-            
-            // Fast progress animation
-            const interval = setInterval(function() {
-                progress += 8 + Math.random() * 12;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(interval);
-                    // Hide loader
-                    setTimeout(function() {
-                        loader.classList.add('done');
-                        loader.classList.remove('force-hide');
-                        initSite();
-                    }, 400);
-                }
-                progressBar.style.width = progress + '%';
-            }, 80);
-            
-            // ABSOLUTE FALLBACK: hide after 3 seconds no matter what
-            setTimeout(function() {
-                loader.classList.add('done');
-                loader.classList.remove('force-hide');
-                initSite();
-            }, 3000);
-        })();
-        
-        // ====== SITE INITIALIZATION ======
-        function initSite() {
-            try {
-                // Safe GSAP init
-                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                    gsap.registerPlugin(ScrollTrigger);
-                    
-                    // Hero name animation
-                    gsap.from('#heroName', {
-                        y: 100, opacity: 0, duration: 1.2, ease: 'power4.out'
-                    });
-                    
-                    // Scroll reveals
-                    gsap.utils.toArray('.reveal').forEach(function(elem, i) {
-                        gsap.to(elem, {
-                            scrollTrigger: {
-                                trigger: elem,
-                                start: 'top 85%',
-                                toggleActions: 'play none none none'
-                            },
-                            y: 0, opacity: 1, duration: 0.8,
-                            delay: i * 0.05,
-                            ease: 'power3.out'
-                        });
-                    });
-                    
-                    // Parallax floaters
-                    gsap.to('.float', {
-                        scrollTrigger: {
-                            trigger: '#hero',
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: 1
-                        },
-                        y: -100,
-                        ease: 'none'
-                    });
-                    
-                    // Navbar glass on scroll
-                    ScrollTrigger.create({
-                        start: 'top -100',
-                        end: 99999,
-                        toggleClass: { className: 'glass', targets: '#navbar' }
-                    });
-                }
-            } catch(e) {
-                console.log('GSAP not loaded, skipping animations');
-                // Show everything anyway
-                document.querySelectorAll('.reveal').forEach(function(el) {
-                    el.style.opacity = '1';
-                    el.style.transform = 'none';
-                });
-            }
-            
-            // Start typing effect
-            startTyping();
-        }
-        
-        // ====== TYPING EFFECT ======
-        function startTyping() {
-            const el = document.getElement = document.getElementById('typingText');
-            if (!el) return;
-            const phrases = ['Frontend Developer', 'UI/UX Enthusiast', 'Motion Designer', 'Creative Coder', 'Problem Solver'];
-            let idx = 0, char = 0, deleting = false;
-            
-            function tick() {
-                const text = phrases[idx];
-                if (deleting) {
-                    el.textContent = text.substring(0, char - 1);
-                    char--;
-                } else {
-                    el.textContent = text.substring(0, char + 1);
-                    char++;
-                }
-                
-                let speed = deleting ? 50 : 100;
-                if (!deleting && char === text.length) {
-                    deleting = true;
-                    speed = 1800;
-                } else if (deleting && char === 0) {
-                    deleting = false;
-                    idx = (idx + 1) % phrases.length;
-                    speed = 400;
-                }
-                setTimeout(tick, speed);
-            }
-            tick();
-        }
-        
-        // ====== CUSTOM CURSOR ======
-        (function() {
-            const cursor = document.getElementById('cursor');
-            const dot = document.getElementById('cursorDot');
-            if (!cursor || !dot) return;
-            
-            let mx = 0, my = 0, cx = 0, cy = 0, dx = 0, dy = 0;
-            
-            document.addEventListener('mousemove', function(e) {
-                mx = e.clientX; my = e.clientY;
-            });
-            
-            function loop() {
-                cx += (mx - cx) * 0.15;
-                cy += (my - cy) * 0.15;
-                dx += (mx - dx) * 0.5;
-                dy += (my - dy) * 0.5;
-                cursor.style.left = (cx - 10) + 'px';
-                cursor.style.top = (cy - 10) + 'px';
-                dot.style.left = (dx - 3) + 'px';
-                dot.style.top = (dy - 3) + 'px';
-                requestAnimationFrame(loop);
-            }
-            loop();
-            
-            document.querySelectorAll('a, button, .magnetic-btn').forEach(function(el) {
-                el.addEventListener('mouseenter', function() { cursor.classList.add('hover'); });
-                el.addEventListener('mouseleave', function() { cursor.classList.remove('hover'); });
-            });
-        })();
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-                // ====== PARTICLES ======
-        (function() {
-            const canvas = document.getElementById('particles');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            let mx = 0, my = 0;
-            
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-            document.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
-            
-            for (let i = 0; i < 60; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 2 + 0.5,
-                    sx: (Math.random() - 0.5) * 0.5,
-                    sy: (Math.random() - 0.5) * 0.5,
-                    op: Math.random() * 0.4 + 0.1,
-                    hue: Math.random() * 60 + 240
-                });
-            }
-            
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.sx; p.y += p.sy;
-                    if (p.x < 0 || p.x > canvas.width) p.sx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.sy *= -1;
-                    
-                    const dmx = mx - p.x, dmy = my - p.y;
-                    const dist = Math.sqrt(dmx*dmx + dmy*dmy);
-                    if (dist < 150) {
-                        const f = (150 - dist) / 150;
-                        p.x -= dmx * f * 0.02;
-                        p.y -= dmy * f * 0.02;
-                    }
-                    
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = 'hsla(' + p.hue + ',70%,60%,' + p.op + ')';
-                    ctx.fill();
-                    
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const q = particles[j];
-                        const dx = p.x - q.x, dy = p.y - q.y;
-                        const d = Math.sqrt(dx*dx + dy*dy);
-                        if (d < 120) {
-                            ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(q.x, q.y);
-                            ctx.strokeStyle = 'rgba(99,102,241,' + (0.08 * (1 - d/120)) + ')';
-                            ctx.lineWidth = 0.5;
-                            ctx.stroke();
-                        }
-                    }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                 }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-        
-        // ====== 3D TILT CARDS ======
-        document.querySelectorAll('.tilt-card').forEach(function(card) {
-            card.addEventListener('mousemove', function(e) {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left, y = e.clientY - rect.top;
-                const cx = rect.width / 2, cy = rect.height / 2;
-                card.style.transform = 'perspective(1000px) rotateX(' + ((y - cy) / 20) + 'deg) rotateY(' + ((cx - x) / 20) + 'deg) scale3d(1.02,1.02,1.02)';
             });
-            card.addEventListener('mouseleave', function() {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
-            });
-        });
-        
-        // ====== MOBILE MENU ======
-        (function() {
-            const btn = document.getElementById('menuBtn');
-            const menu = document.getElementById('mobileMenu');
-            if (!btn || !menu) return;
-            let open = false;
-            btn.addEventListener('click', function() {
-                open = !open;
-                menu.style.transform = open ? 'translateX(0)' : 'translateX(100%)';
-            });
-            document.querySelectorAll('.mobile-link').forEach(function(link) {
-                link.addEventListener('click', function() {
-                    open = false;
-                    menu.style.transform = 'translateX(100%)';
-                });
-            });
-        })();
-        
-        // ====== MAGNETIC BUTTONS ======
-        document.querySelectorAll('.magnetic-btn').forEach(function(btn) {
-            btn.addEventListener('mousemove', function(e) {
-                const rect = btn.getBoundingClientRect();
-                btn.style.transform = 'translate(' + ((e.clientX - rect.left - rect.width/2) * 0.2) + 'px,' + ((e.clientY - rect.top - rect.height/2) * 0.2) + 'px)';
-            });
-            btn.addEventListener('mouseleave', function() {
-                btn.style.transform = 'translate(0,0)';
-            });
-        });
-        
-        // ====== SMOOTH SCROLL ======
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-            anchor.addEventListener('click', function(e) {
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
         });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 10, 0.8)';
+            }
+        });
     </script>
+
 </body>
 </html>
